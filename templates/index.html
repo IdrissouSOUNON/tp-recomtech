@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Donnez votre avis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>RecomTech – Saisir un avis</h1>
+    <form method="POST">
+        <label>Votre pseudo :</label>
+        <input type="text" name="utilisateur" placeholder="Entrez votre pseudo" required>
+
+        <label>Film :</label>
+        <select name="film" required>
+            {% for film in films %}
+            <option value="{{ film }}">{{ film }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Note (1-5) :</label>
+        <input type="number" name="note" min="1" max="5" required>
+
+        <label>Commentaire :</label>
+        <textarea name="commentaire" rows="3" required></textarea>
+
+        <button type="submit">Envoyer l'avis</button>
+    </form>
+</body>
+</html>
